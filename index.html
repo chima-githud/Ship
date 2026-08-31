@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHIP - Student Task Manager</title>
+  <link rel="stylesheet" href="css/style.css" />
+<style>
+
+/* ===== Reset & Base ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 100%);
+  color: #1e293b;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== Header ===== */
+.app-header {
+  background: #4338ca;
+  color: #ffffff;
+  text-align: center;
+  padding: 2.5rem 1rem 2rem;
+}
+
+.app-header h1 {
+  font-size: 2.5rem;
+  letter-spacing: 2px;
+}
+
+.app-header .subtitle {
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-top: 0.25rem;
+  opacity: 0.9;
+}
+
+.app-header .description {
+  max-width: 600px;
+  margin: 0.75rem auto 0;
+  font-size: 0.95rem;
+  opacity: 0.85;
+  line-height: 1.4;
+}
+
+/* ===== Main ===== */
+.app-main {
+  flex: 1;
+  max-width: 700px;
+  width: 100%;
+  margin: -1.5rem auto 2rem;
+  padding: 0 1rem;
+}
+
+/* ===== Task Input ===== */
+.task-input-section {
+  display: flex;
+  gap: 0.5rem;
+  background: #ffffff;
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  margin-bottom: 1.5rem;
+}
+
+#taskInput {
+  flex: 1;
+  padding: 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+#taskInput:focus {
+  outline: none;
+  border-color: #4338ca;
+}
+
+#addTaskBtn {
+  background: #4338ca;
+  color: #fff;
+  border: none;
+  padding: 0.75rem 1.25rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  white-space: nowrap;
+}
+
+#addTaskBtn:hover {
+  background: #362f9c;
+}
+
+/* ===== Stats ===== */
+.stats-section {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.stat-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 1rem;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.stat-number {
+  display: block;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #4338ca;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+/* ===== Task List ===== */
+.task-list-section {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  padding: 1rem;
+  min-height: 100px;
+}
+
+.task-list {
+  list-style: none;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 0.5rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.task-item:last-child {
+  border-bottom: none;
+}
+
+.task-text {
+  flex: 1;
+  font-size: 1rem;
+  word-break: break-word;
+}
+
+.task-item.completed .task-text {
+  text-decoration: line-through;
+  color: #94a3b8;
+}
+
+.task-actions {
+  display: flex;
+  gap: 0.4rem;
+  margin-left: 0.5rem;
+}
+
+.task-actions button {
+  border: none;
+  border-radius: 6px;
+  padding: 0.4rem 0.7rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  color: #fff;
+}
+
+.complete-btn {
+  background: #16a34a;
+}
+
+.complete-btn:hover {
+  background: #128038;
+}
+
+.delete-btn {
+  background: #dc2626;
+}
+
+.delete-btn:hover {
+  background: #b91c1c;
+}
+
+.empty-message {
+  text-align: center;
+  color: #94a3b8;
+  padding: 1.5rem 0;
+}
+
+/* ===== Footer ===== */
+.app-footer {
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+  .app-header h1 {
+    font-size: 2rem;
+  }
+
+  .task-input-section {
+    flex-direction: column;
+  }
+
+  .stats-section {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+
+  .stat-number {
+    font-size: 1.4rem;
+  }
+}
+</style>
+</head>
+<body>
+
+  <header class="app-header">
+    <h1>🚀 SHIP</h1>
+    <p class="subtitle">Student Task Manager</p>
+    <p class="description">
+      A simple task manager built to demonstrate a full CI/CD pipeline using
+      Git, GitHub Actions, automated Jest testing, and deployment to GitHub Pages.
+    </p>
+  </header>
+
+  <main class="app-main">
+
+    <section class="task-input-section">
+      <input
+        type="text"
+        id="taskInput"
+        placeholder="Enter a new task..."
+        aria-label="New task"
+      />
+      <button id="addTaskBtn">Add Task</button>
+    </section>
+
+    <section class="stats-section" aria-label="Task statistics">
+      <div class="stat-card">
+        <span class="stat-number" id="totalTasks">0</span>
+        <span class="stat-label">Total Tasks</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number" id="completedTasks">0</span>
+        <span class="stat-label">Completed</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number" id="pendingTasks">0</span>
+        <span class="stat-label">Pending</span>
+      </div>
+    </section>
+
+    <section class="task-list-section">
+      <ul id="taskList" class="task-list"></ul>
+      <p id="emptyMessage" class="empty-message">No tasks yet. Add one above to get started!</p>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>SHIP &mdash; Final Year Project: CI/CD Pipeline Demonstration</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+<script>
+    // ===== Application State =====
+// This array holds all tasks in memory.
+// Each task looks like: { id: 1234567, text: "Buy milk", completed: false }
+let tasks = [];
+
+// ===== Storage Helpers (localStorage) =====
+// These let tasks survive a page refresh. They are optional/simple on purpose.
+const STORAGE_KEY = "ship_tasks";
+
+function saveTasks() {
+  // Only try to touch localStorage if it actually exists (it won't inside Jest by default)
+  if (typeof localStorage !== "undefined") {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+  }
+}
+
+function loadTasks() {
+  if (typeof localStorage !== "undefined") {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored) {
+      tasks = JSON.parse(stored);
+    }
+  }
+  return tasks;
+}
+
+// ===== Core Functions =====
+
+function addTask(text) {
+  const trimmedText = (text || "").trim();
+
+  // Reject empty tasks - this is one of the behaviours our tests check
+  if (trimmedText === "") {
+    return null;
+  }
+  const newTask = {
+    id: Date.now() + Math.floor(Math.random() * 1000),
+    text: trimmedText,
+    completed: false,
+  };
+  tasks.push(newTask);
+  saveTasks();
+  return newTask;
+}
+function deleteTask(id) {
+  const originalLength = tasks.length;
+  tasks = tasks.filter((task) => task.id !== id);
+  saveTasks();
+  return tasks.length < originalLength;
+}
+function toggleTask(id) {
+  const task = tasks.find((t) => t.id === id);
+  if (!task) {
+    return null;
+  }
+  task.completed = !task.completed;
+  saveTasks();
+  return task;
+}
+function updateStatistics() {
+  const total = tasks.length;
+  const completed = tasks.filter((t) => t.completed).length;
+  const pending = total - completed;
+  return { total, completed, pending };
+}
+function getTasks() {
+  return tasks;
+}
+function clearTasks() {
+  tasks = [];
+  saveTasks();
+}
+// ===== DOM Rendering (browser only) =====
+// This part only runs in the browser, where `document` exists.
+// Jest (Node.js environment) does not have `document`, so we guard against it.
+
+function renderTasks() {
+  const taskListEl = document.getElementById("taskList");
+  const emptyMessageEl = document.getElementById("emptyMessage");
+
+  taskListEl.innerHTML = "";
+
+  if (tasks.length === 0) {
+    emptyMessageEl.style.display = "block";
+  } else {
+    emptyMessageEl.style.display = "none";
+  }
+
+  tasks.forEach((task) => {
+    const li = document.createElement("li");
+    li.className = "task-item" + (task.completed ? " completed" : "");
+
+    const span = document.createElement("span");
+    span.className = "task-text";
+    span.textContent = task.text;
+
+    const actions = document.createElement("div");
+    actions.className = "task-actions";
+
+    const completeBtn = document.createElement("button");
+    completeBtn.className = "complete-btn";
+    completeBtn.textContent = task.completed ? "Undo" : "Complete";
+    completeBtn.addEventListener("click", () => {
+      toggleTask(task.id);
+      renderTasks();
+      renderStatistics();
+    });
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.className = "delete-btn";
+    deleteBtn.textContent = "Delete";
+    deleteBtn.addEventListener("click", () => {
+      deleteTask(task.id);
+      renderTasks();
+      renderStatistics();
+    });
+
+    actions.appendChild(completeBtn);
+    actions.appendChild(deleteBtn);
+    li.appendChild(span);
+    li.appendChild(actions);
+    taskListEl.appendChild(li);
+  });
+}
+
+function renderStatistics() {
+  const stats = updateStatistics();
+  document.getElementById("totalTasks").textContent = stats.total;
+  document.getElementById("completedTasks").textContent = stats.completed;
+  document.getElementById("pendingTasks").textContent = stats.pending;
+}
+
+// ===== Wire up the page (browser only) =====
+if (typeof document !== "undefined") {
+  document.addEventListener("DOMContentLoaded", () => {
+    loadTasks();
+    renderTasks();
+    renderStatistics();
+
+    const addTaskBtn = document.getElementById("addTaskBtn");
+    const taskInput = document.getElementById("taskInput");
+
+    addTaskBtn.addEventListener("click", () => {
+      const created = addTask(taskInput.value);
+      if (created) {
+        taskInput.value = "";
+        renderTasks();
+        renderStatistics();
+      }
+    });
+
+    // Allow pressing Enter to add a task
+    taskInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        addTaskBtn.click();
+      }
+    });
+  });
+}
+
+// ===== Export for Jest testing =====
+// `module` only exists in Node.js (Jest), not in the browser, so this is safe.
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = {
+    addTask,
+    deleteTask,
+    toggleTask,
+    updateStatistics,
+    getTasks,
+    clearTasks,
+  };
+}
+</script>
+<script>
+    /*
+  Jest test suite for SHIP - Student Task Manager
+  ------------------------------------------------
+  These tests check the core logic functions imported from js/script.js.
+  They run in Node.js (no real browser needed) because the functions
+  we test don't touch the DOM directly.
+
+  Run with: npm test
+*/
+
+const { addTask, deleteTask, toggleTask, updateStatistics, getTasks, clearTasks } = require("../js/script.js");
+
+// Before every single test, wipe the tasks array so tests don't affect each other.
+beforeEach(() => {
+  clearTasks();
+});
+
+describe("addTask()", () => {
+  test("adds a task successfully when given valid text", () => {
+    const task = addTask("Finish final year report");
+    expect(task).not.toBeNull();
+    expect(task.text).toBe("Finish final year report");
+    expect(task.completed).toBe(false);
+    expect(getTasks().length).toBe(1);
+  });
+
+  test("does not add a task when the input is empty", () => {
+    const task = addTask("");
+    expect(task).toBeNull();
+    expect(getTasks().length).toBe(0);
+  });
+
+  test("does not add a task when the input is only whitespace", () => {
+    const task = addTask("     ");
+    expect(task).toBeNull();
+    expect(getTasks().length).toBe(0);
+  });
+});
+
+describe("toggleTask()", () => {
+  test("marks a task as completed", () => {
+    const task = addTask("Prepare presentation slides");
+    const toggled = toggleTask(task.id);
+    expect(toggled.completed).toBe(true);
+  });
+
+  test("toggling twice returns the task to pending", () => {
+    const task = addTask("Rehearse project defense");
+    toggleTask(task.id);
+    const toggledAgain = toggleTask(task.id);
+    expect(toggledAgain.completed).toBe(false);
+  });
+
+  test("returns null when toggling a task that does not exist", () => {
+    const result = toggleTask(99999);
+    expect(result).toBeNull();
+  });
+});
+
+describe("deleteTask()", () => {
+  test("removes a task from the list", () => {
+    const task = addTask("Push code to GitHub");
+    const wasDeleted = deleteTask(task.id);
+    expect(wasDeleted).toBe(true);
+    expect(getTasks().length).toBe(0);
+  });
+
+  test("returns false when deleting a task that does not exist", () => {
+    const wasDeleted = deleteTask(12345);
+    expect(wasDeleted).toBe(false);
+  });
+});
+
+describe("updateStatistics()", () => {
+  test("calculates total, completed and pending counts correctly", () => {
+    const t1 = addTask("Write README");
+    const t2 = addTask("Set up GitHub Actions");
+    addTask("Deploy to GitHub Pages");
+
+    toggleTask(t1.id); // complete one task
+    toggleTask(t2.id); // complete another task
+
+    const stats = updateStatistics();
+    expect(stats.total).toBe(3);
+    expect(stats.completed).toBe(2);
+    expect(stats.pending).toBe(1);
+  });
+
+  test("returns all zeros when there are no tasks", () => {
+    const stats = updateStatistics();
+    expect(stats.total).toBe(0);
+    expect(stats.completed).toBe(0);
+    expect(stats.pending).toBe(0);
+  });
+});
+</script>
+</html>
